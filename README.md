@@ -1,73 +1,80 @@
-Introduction
+Project Name: IIRS Project – Proximity Search Service
+1. Setup Instructions
+Software Required
 
-In disaster management system, finding nearest rescue resource is very important. During emergency situation like fire, flood or accident, delay of few minutes can cause big loss.
+Python (version 3.9 or above)
 
-Normal database search works on text, but it cannot search based on distance. So in this project, a Proximity Search API is developed which finds nearby rescue resources using GPS location.
+Flask library
 
-Theory Section
-1. Haversine Formula
+Postman or any API testing tool (optional)
 
-Haversine Formula is used to calculate distance between two locations on Earth using latitude and longitude.
+Steps to Run Project
 
-We cannot use simple Euclidean distance because Earth is round, not flat. Latitude and longitude points are present on curved surface of Earth. Because of this, straight line distance gives incorrect result.
+Download or clone this project from GitHub.
 
-Haversine Formula consider Earth curvature and calculate accurate distance in kilometer. This formula is mostly used in GPS, maps and location based services.
+Open Command Prompt / Terminal inside the project folder.
 
-2. JSON and REST API
+Install required library using below command:
 
-JSON stands for JavaScript Object Notation. It is a light weight and human readable data format.
+pip install -r requirements.txt
 
-JSON is standard format for REST API because:
 
-It is easy to read and write
+Run the python file:
 
-It works with almost all programming language
+python app.py
 
-Data transfer is fast
 
-In this project, API input and output both are in JSON format.
+Flask server will start on:
 
-Technical Requirement
+http://127.0.0.1:5000
 
-Backend Language: Python
+2. Theory / Research Section
+Haversine Formula
 
-Framework: Flask
+Haversine Formula is used to calculate distance between two locations on Earth using latitude and longitude values.
 
-Database: Hardcoded resource list
+We cannot use normal distance formula because Earth is not flat. Latitude and longitude points are on curved surface of Earth, so straight line distance gives wrong output.
 
-Distance Logic: Haversine Formula
+Haversine Formula consider the round shape of Earth and gives correct distance in kilometer. Because of this reason it is widely used in GPS, Google Maps and other location based services.
 
-Each resource has following details:
+JSON and REST API
 
-ID
+JSON stands for JavaScript Object Notation. It is a light weight and easy to understand data format.
 
-Name
+JSON is commonly used in REST APIs because:
 
-Latitude
+Data is easy to read
 
-Longitude
+It supports almost all programming languages
 
-Logic Explanation
+Data transfer is fast and simple
 
-API receive user latitude, longitude and search radius.
+In this project, request data and response data both are handled in JSON format.
 
-Each resource location is checked one by one.
+3. How the Solution Works
 
-Distance is calculated using Haversine Formula.
+API receives user latitude, longitude and search radius.
 
-If distance is inside given radius, resource is selected.
+Project already contains list of rescue resources like ambulance and fire truck.
 
-Final output is returned in JSON format.
+Distance between user and each resource is calculated using Haversine Formula.
 
-API Example
-Input Payload
+If distance is within given radius, that resource is selected.
+
+Finally all nearby resources are returned in JSON response.
+
+4. API Details
+API Endpoint
+POST /proximity-search
+
+Input Example
 {
   "user_lat": 28.5355,
   "user_lon": 77.3910,
   "radius_km": 5
 }
 
-Output
+Output Example
 [
   {
     "id": 1,
@@ -75,16 +82,21 @@ Output
     "latitude": 28.54,
     "longitude": 77.39,
     "distance_km": 0.53
-  },
-  {
-    "id": 6,
-    "name": "Rescue Van F",
-    "latitude": 28.535,
-    "longitude": 77.395,
-    "distance_km": 0.37
   }
 ]
 
-Conclusion
+5. Technical Requirements Followed
 
-This project shows how distance based searching can be implemented using real GPS coordinate. It is very helpful in disaster management system where nearest rescue help must be found quickly to save human life.
+Backend developed using Python and Flask
+
+Haversine Formula implemented manually
+
+No GUI tools are used
+
+REST API with JSON input and output
+
+Hardcoded dataset with more than 10 resources
+
+6. Conclusion
+
+This project explains how proximity search can be implemented using real GPS coordinates. It is useful in disaster management systems where finding nearest help quickly is very important to save human life.
